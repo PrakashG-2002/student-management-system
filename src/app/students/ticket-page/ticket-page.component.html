@@ -1,0 +1,121 @@
+<div class="ticket-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h2>🎫 Raise a Ticket</h2>
+    <input class="search-box" placeholder="🔍 Search student by name or email..."
+      (input)="searchTerm = $any($event.target).value; search()" />
+  </div>
+
+  <!-- Students Table -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th>Raise Ticket</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of filteredStudents">
+          <td>
+            <img *ngIf="s.photo" [src]="'http://127.0.0.1:8000/storage/' + s.photo" class="student-photo" />
+
+            <div *ngIf="!s.photo" class="avatar">{{ s.name[0] }}</div>
+          </td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.email }}</td>
+          <td>{{ s.course }}</td>
+          <td>
+            <button class="ticket-btn" (click)="openModal(s)" title="Raise Ticket">
+              <mat-icon>confirmation_number</mat-icon>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredStudents.length === 0">
+          <td colspan="5" class="empty">No students found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Ticket Modal -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h3>🎫 Raise Ticket</h3>
+        <button class="close-btn" (click)="closeModal()">✕</button>
+      </div>
+
+      <div class="student-info">
+        <mat-icon>person</mat-icon>
+        <div>
+          <strong>{{ selectedStudent?.name }}</strong>
+          <span>{{ selectedStudent?.email }}</span>
+        </div>
+      </div>
+
+      <!-- Subject -->
+      <div class="form-group">
+        <label>Subject *</label>
+        <input [value]="form.subject"
+               (input)="form.subject = $any($event.target).value"
+               placeholder="Brief subject of the issue" />
+      </div>
+
+      <!-- Category -->
+      <div class="form-group">
+        <label>Category</label>
+        <select [value]="form.category"
+                (change)="form.category = $any($event.target).value">
+          <option value="">-- Select Category --</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+
+      <!-- Priority -->
+      <div class="form-group">
+        <label>Priority</label>
+        <select [value]="form.priority"
+                (change)="form.priority = $any($event.target).value">
+          <option *ngFor="let p of priorities" [value]="p.value">{{ p.label }}</option>
+        </select>
+      </div>
+
+      <!-- Assign Solver -->
+      <div class="form-group">
+        <label>Assign Solver</label>
+        <select [value]="form.solver_id"
+                (change)="form.solver_id = +$any($event.target).value || null">
+          <option [value]="null">-- Unassigned --</option>
+          <option *ngFor="let sv of solvers" [value]="sv.id">
+            {{ sv.name }} ({{ sv.email }})
+          </option>
+        </select>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea [value]="form.description"
+                  (input)="form.description = $any($event.target).value"
+                  rows="4" placeholder="Describe the issue..."></textarea>
+      </div>
+
+      <p class="error"   *ngIf="error">{{ error }}</p>
+      <p class="success" *ngIf="success">✅ Ticket raised successfully!</p>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="closeModal()">Cancel</button>
+        <button class="btn-submit" (click)="submitTicket()" [disabled]="loading">
+          {{ loading ? 'Submitting...' : 'Submit Ticket' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

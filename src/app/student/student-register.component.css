@@ -1,0 +1,100 @@
+/* src/app/student-portal/student-register/student-register.component.css */
+
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a237e 0%, #3f51b5 50%, #7986cb 100%);
+  padding: 20px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 640px;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.3) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+/* Brand header */
+.brand {
+  text-align: center;
+  padding: 28px 28px 20px;
+  background: linear-gradient(135deg, #1a237e, #3f51b5);
+  color: white;
+}
+.brand-icon { font-size: 40px; margin-bottom: 6px; }
+.brand h2   { margin: 0; font-size: 20px; font-weight: 800; }
+.brand p    { margin: 4px 0 0; font-size: 12px; opacity: 0.8; }
+
+/* Form */
+form {
+  padding: 24px 28px 28px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.half      { width: 100%; }
+.full-width { width: 100%; }
+
+/* Banners */
+.error-banner {
+  background: #fce4ec;
+  border-left: 4px solid #e53935;
+  color: #b71c1c;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 16px 28px 0;
+}
+
+.success-banner {
+  background: #e8f5e9;
+  border-left: 4px solid #2e7d32;
+  color: #1b5e20;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 16px 28px 0;
+}
+
+/* Button */
+.register-btn {
+  width: 100% !important;
+  height: 46px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #3f51b5, #283593) !important;
+  color: white !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.register-btn:disabled { opacity: 0.6 !important; cursor: not-allowed; }
+
+/* Login link */
+.login-link {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #757575;
+}
+.login-link a {
+  color: #3f51b5;
+  font-weight: 600;
+  text-decoration: none;
+}
+.login-link a:hover { text-decoration: underline; }

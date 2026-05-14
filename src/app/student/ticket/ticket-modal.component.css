@@ -1,0 +1,101 @@
+/* src/app/student/ticket-modal/ticket-modal.component.css */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn .2s ease;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.modal {
+  background: white;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 20px 60px rgba(63,81,181,.25);
+  overflow: hidden;
+  animation: slideUp .25s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity:0 }
+  to   { transform: translateY(0);    opacity:1 }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #3f51b5, #283593);
+  color: white;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-left mat-icon { font-size: 28px; width:28px; height:28px; }
+.modal-header h3 { margin: 0; font-size: 16px; }
+.modal-header p  { margin: 2px 0 0; font-size: 12px; opacity: .85; }
+
+form {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.full-width  { width: 100%; }
+.row         { display: flex; gap: 12px; }
+.half-width  { flex: 1; }
+
+.badge-row { margin: -8px 0 4px; }
+.badge {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.badge.low      { background:#e8f5e9; color:#2e7d32; }
+.badge.medium   { background:#fff8e1; color:#f57f17; }
+.badge.high     { background:#fce4ec; color:#c62828; }
+.badge.critical { background:#880e4f; color:#ffffff; }
+
+.error-banner {
+  background: #fce4ec;
+  border-left: 4px solid #e53935;
+  color: #b71c1c;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.success-box {
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.success-icon {
+  font-size: 56px !important;
+  width: 56px !important;
+  height: 56px !important;
+  color: #2e7d32;
+}
+.success-box p { font-size: 16px; font-weight: 600; color: #2e7d32; }

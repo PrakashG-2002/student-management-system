@@ -1,0 +1,142 @@
+<!-- src/app/student-portal/student-profile/student-profile.component.html -->
+
+<div class="portal-wrapper">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-icon">🎓</span>
+      <span class="topbar-title">Student Portal</span>
+    </div>
+    <button class="logout-btn" (click)="logout()">
+      <mat-icon>logout</mat-icon> Logout
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-box" *ngIf="isLoading">
+  <p>Loading your profile...</p>
+</div>
+
+  <div class="content" *ngIf="!isLoading && student">
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <img *ngIf="student.photo" [src]="photoUrl(student.photo)" class="avatar-img" />
+        <div *ngIf="!student.photo" class="avatar-placeholder">
+          {{ student.name[0] }}
+        </div>
+      </div>
+      <div class="profile-info">
+        <h2>{{ student.name }}</h2>
+        <div class="info-row"><mat-icon>email</mat-icon><span>{{ student.email }}</span></div>
+        <div class="info-row"><mat-icon>school</mat-icon><span>{{ student.course }}</span></div>
+      </div>
+    </div>
+
+    <!-- Tickets Section -->
+    <div class="tickets-section">
+      <div class="tickets-header">
+        <h3>My Tickets <span class="ticket-count">{{ tickets.length }}</span></h3>
+        <button class="raise-btn" (click)="openModal()">
+          <mat-icon>confirmation_number</mat-icon>
+          Raise a Ticket
+        </button>
+      </div>
+
+      <!-- No tickets -->
+      <div class="empty-tickets" *ngIf="tickets.length === 0">
+        <mat-icon>inbox</mat-icon>
+        <p>No tickets raised yet.</p>
+        <button class="raise-btn-outline" (click)="openModal()">Raise your first ticket</button>
+      </div>
+
+      <!-- Tickets list -->
+      <div class="ticket-card" *ngFor="let t of tickets">
+        <div class="ticket-top">
+          <span class="ticket-subject">{{ t.subject }}</span>
+          <span class="ticket-status"
+                [style.background]="getStatus(t.status).bg"
+                [style.color]="getStatus(t.status).color">
+            {{ getStatus(t.status).label }}
+          </span>
+        </div>
+        <p class="ticket-desc">{{ t.description }}</p>
+        <div class="ticket-meta">
+          <span><mat-icon>category</mat-icon> {{ t.category || 'General' }}</span>
+          <span><mat-icon>flag</mat-icon> {{ t.priority | titlecase }}</span>
+          <span><mat-icon>schedule</mat-icon> {{ t.created_at | date:'dd MMM yyyy' }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Ticket Modal ──────────────────────────────── -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div class="modal-title">
+          <mat-icon>confirmation_number</mat-icon>
+          <h3>Raise a Ticket</h3>
+        </div>
+        <button class="close-btn" (click)="closeModal()">✕</button>
+      </div>
+
+      <!-- Success -->
+      <div class="success-box" *ngIf="ticketSuccess">
+        <mat-icon class="success-icon">check_circle</mat-icon>
+        <p>Ticket raised successfully!</p>
+      </div>
+
+      <div class="modal-body" *ngIf="!ticketSuccess">
+
+        <div class="form-group">
+          <label>Subject *</label>
+          <input [value]="ticketForm.subject"
+                 (input)="ticketForm.subject = $any($event.target).value"
+                 placeholder="Brief subject of the issue" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category</label>
+            <select [value]="ticketForm.category"
+                    (change)="ticketForm.category = $any($event.target).value">
+              <option value="">-- Select --</option>
+              <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <select [value]="ticketForm.priority"
+                    (change)="ticketForm.priority = $any($event.target).value">
+              <option *ngFor="let p of priorities" [value]="p.value">{{ p.label }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea [value]="ticketForm.description"
+                    (input)="ticketForm.description = $any($event.target).value"
+                    rows="4" placeholder="Describe your issue in detail..."></textarea>
+        </div>
+
+        <p class="error-msg" *ngIf="ticketError">⚠️ {{ ticketError }}</p>
+
+        <div class="modal-actions">
+          <button class="btn-cancel" (click)="closeModal()">Cancel</button>
+          <button class="btn-submit" (click)="submitTicket()" [disabled]="ticketLoading">
+            {{ ticketLoading ? 'Submitting...' : 'Submit Ticket' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- ─────────────────────────────────────────────── -->
+
+</div>

@@ -1,0 +1,78 @@
+<div class="solver-page">
+  <div class="page-header">
+    <h2>👥 Manage Ticket Solvers</h2>
+    <button class="btn-add" (click)="openAdd()">+ Add Solver</button>
+  </div>
+
+  <p class="success-msg" *ngIf="success">✅ {{ success }}</p>
+
+  <!-- Add / Edit Form -->
+  <div class="form-card" *ngIf="showForm">
+    <h3>{{ editingId ? 'Edit Solver' : 'Add New Solver' }}</h3>
+    <div class="form-group">
+      <label>Name *</label>
+      <input [value]="form.name"
+             (input)="form.name = $any($event.target).value"
+             placeholder="Full name" />
+    </div>
+    <div class="form-group">
+      <label>Email *</label>
+      <input [value]="form.email"
+             (input)="form.email = $any($event.target).value"
+             placeholder="Email address" type="email" />
+    </div>
+    <div class="form-group">
+      <label>Phone</label>
+      <input [value]="form.phone"
+             (input)="form.phone = $any($event.target).value"
+             placeholder="Phone number" />
+    </div>
+    <div class="form-group">
+  <label>Assigned Course *</label>
+  <select [value]="form.course"
+          (change)="form.course = $any($event.target).value">
+    <option value="">-- Select Course --</option>
+    <option *ngFor="let c of courses" [value]="c">{{ c }}</option>
+  </select>
+</div>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <div class="form-actions">
+      <button class="btn-cancel" (click)="showForm = false">Cancel</button>
+      <button class="btn-save" (click)="save()">
+        {{ editingId ? 'Update' : 'Add Solver' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Solvers List -->
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Course</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of solvers; let i = index">
+          <td>{{ i + 1 }}</td>
+<td><strong>{{ s.name }}</strong></td>
+<td>{{ s.email }}</td>
+<td>{{ s.phone || '—' }}</td>
+<td><span class="course-badge">{{ s.course || '—' }}</span></td>
+<td class="actions">
+            <button class="btn-edit" (click)="openEdit(s)">✏️ Edit</button>
+            <button class="btn-delete" (click)="delete(s.id)">🗑️ Delete</button>
+          </td>
+        </tr>
+        <tr *ngIf="solvers.length === 0">
+          <td colspan="5" class="empty">No solvers added yet. Click "+ Add Solver" to begin.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

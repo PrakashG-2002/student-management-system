@@ -1,0 +1,104 @@
+<mat-card>
+  <h2>Add Students</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <div formArrayName="students">
+
+      <div *ngFor="let student of students.controls; let i = index" [formGroupName]="i">
+
+        <mat-card class="mb-3">
+          <h3>Student {{ i + 1 }}</h3>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" />
+            <span class="error"
+                *ngIf="student.get('name')?.touched && student.get('name')?.errors?.['required']">
+            Name is required!
+          </span>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" />
+            <span class="error"
+                *ngIf="student.get('email')?.touched && student.get('email')?.errors?.['required']">
+            Email is required!
+          </span>
+          <span class="error"
+                *ngIf="student.get('email')?.touched && student.get('email')?.errors?.['email']">
+            Invalid email format!
+          </span>
+          </mat-form-field>
+          
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Course</mat-label>
+            <input matInput formControlName="course" />
+            <span class="error"
+                *ngIf="student.get('course')?.touched && student.get('course')?.errors?.['required']">
+            Course is required!
+          </span>
+          </mat-form-field>
+          
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Phone</mat-label>
+            <input matInput formControlName="phone" />
+            <span class="error"
+                *ngIf="student.get('phone')?.touched && student.get('phone')?.errors?.['required']">
+            Phone number is required!
+          </span>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="dob" />
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <span class="error"
+                *ngIf="student.get('dob')?.touched && student.get('dob')?.errors?.['required']">
+            Date of Birth is required!
+          </span>
+          </mat-form-field>        
+
+          <div class="full-width">
+            <label>Gender</label>
+            <mat-radio-group formControlName="gender">
+              <mat-radio-button value="male">Male</mat-radio-button>
+              <mat-radio-button value="female">Female</mat-radio-button>
+              <mat-radio-button value="other">Other</mat-radio-button>
+            </mat-radio-group>
+            <span class="error"
+                *ngIf="student.get('gender')?.touched && student.get('gender')?.errors?.['required']">
+            Gender is required!
+          </span>
+          </div>
+          
+
+          <input type="file" (change)="onFileSelected($event, i)">
+
+          <button mat-button color="warn" type="button"
+                  (click)="removeStudentForm(i)"
+                  *ngIf="students.length > 1">
+            Remove
+          </button>
+
+        </mat-card>
+
+      </div>
+
+    </div>
+
+    <button mat-raised-button color="accent" type="button" (click)="addStudentForm()" >
+      Add More Students
+    </button>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" type="submit">
+        Submit
+      </button>
+    </div>
+
+  </form>
+</mat-card>

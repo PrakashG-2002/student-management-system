@@ -1,0 +1,104 @@
+<!-- src/app/features/auth/login/login.component.html -->
+
+<div class="login-container">
+  <mat-card class="login-card">
+
+    <!-- Logo / Title -->
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <h1 class="brand-title">Student Management</h1>
+      <p class="brand-sub">Sign in to continue</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-switcher">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'admin'"
+        (click)="switchTab('admin')">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Admin
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'student'"
+        (click)="switchTab('student')">
+        <mat-icon>school</mat-icon>
+        Student
+      </button>
+    </div>
+
+    <!-- ── ADMIN FORM ──────────────────────────────── -->
+    <div *ngIf="activeTab === 'admin'" class="form-area">
+
+      <div class="error-banner" *ngIf="adminError">⚠️ {{ adminError }}</div>
+
+      <form [formGroup]="adminForm" (ngSubmit)="adminLogin()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Admin Email</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput type="email" formControlName="email" placeholder="admin@example.com">
+          <mat-error *ngIf="adminForm.get('email')?.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="adminForm.get('email')?.hasError('email')">Invalid email</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput type="password" formControlName="password" placeholder="Enter password">
+          <mat-error *ngIf="adminForm.get('password')?.hasError('required')">Password is required</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button class="login-btn admin-btn"
+                type="submit" [disabled]="adminLoading">
+          <mat-icon>login</mat-icon>
+          {{ adminLoading ? 'Signing in...' : 'Admin Login' }}
+        </button>
+
+      </form>
+
+      <p class="register-link">
+        Don't have an account? <a routerLink="/register">Register here</a>
+      </p>
+    </div>
+
+    <!-- ── STUDENT FORM ────────────────────────────── -->
+    <div *ngIf="activeTab === 'student'" class="form-area">
+
+      <div class="error-banner" *ngIf="studentError">⚠️ {{ studentError }}</div>
+
+      <form [formGroup]="studentForm" (ngSubmit)="studentLogin()">
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Student Email</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput type="email" formControlName="email" placeholder="student@example.com">
+          <mat-error *ngIf="studentForm.get('email')?.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="studentForm.get('email')?.hasError('email')">Invalid email</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput type="password" formControlName="password" placeholder="Enter password">
+          <mat-error *ngIf="studentForm.get('password')?.hasError('required')">Password is required</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button class="login-btn student-btn"
+                type="submit" [disabled]="studentLoading">
+          <mat-icon>school</mat-icon>
+          {{ studentLoading ? 'Signing in...' : 'Student Login' }}
+        </button>
+         <p class="register-link">
+  Don't have an account?
+  <a routerLink="/student/register">Register here</a>
+</p>
+
+      </form>
+
+    </div>
+   
+
+  </mat-card>
+</div>

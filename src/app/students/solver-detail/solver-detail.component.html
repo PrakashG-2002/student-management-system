@@ -1,0 +1,55 @@
+<div class="solver-detail">
+
+  <div class="solver-header" *ngIf="solver">
+    <div class="solver-avatar">{{ solver.name[0] }}</div>
+    <div>
+      <h2>{{ solver.name }}</h2>
+      <p>{{ solver.email }} {{ solver.phone ? '• ' + solver.phone : '' }}</p>
+    </div>
+    <div class="ticket-count">
+      <span>{{ tickets.length }}</span>
+      <small>Tickets</small>
+    </div>
+  </div>
+
+  <div class="ticket-card" *ngFor="let t of tickets">
+    <div class="ticket-top">
+      <div>
+        <strong class="subject">{{ t.subject }}</strong>
+        <span class="student-name">
+          👤 {{ t.student?.name }} — {{ t.student?.email }}
+        </span>
+      </div>
+      <span class="badge" [ngClass]="statusClass(t.status)">
+        {{ t.status | titlecase }}
+      </span>
+    </div>
+
+    <p class="description">{{ t.description }}</p>
+
+    <div class="meta">
+      <span *ngIf="t.category">📁 {{ t.category }}</span>
+      <span *ngIf="t.priority">⚡ {{ t.priority | titlecase }}</span>
+      <span>🕐 {{ t.created_at | date:'mediumDate' }}</span>
+    </div>
+
+    <!-- Update status -->
+    <div class="update-row">
+      <select [value]="t._status || t.status"
+              (change)="t._status = $any($event.target).value">
+        <option value="open">Open</option>
+        <option value="in_progress">In Progress</option>
+        <option value="resolved">Resolved</option>
+      </select>
+      <input [value]="t._note || t.admin_note || ''"
+             (input)="t._note = $any($event.target).value"
+             placeholder="Add a note..." />
+      <button class="btn-update" (click)="updateStatus(t)">Update</button>
+    </div>
+  </div>
+
+  <div class="empty" *ngIf="tickets.length === 0 && solver">
+    No tickets assigned to {{ solver.name }} yet.
+  </div>
+
+</div>

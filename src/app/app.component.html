@@ -1,0 +1,61 @@
+<mat-sidenav-container>
+
+  <mat-sidenav mode="side" opened class="sidenav">
+    <div class="sidenav-header">🎓 Admin</div>
+
+    <nav class="nav-menu">
+
+      <a mat-button class="nav-item" routerLink="/dashboard" routerLinkActive="active">
+        <mat-icon>dashboard</mat-icon> Dashboard
+      </a>
+
+      <a mat-button class="nav-item" routerLink="/students" routerLinkActive="active">
+        <mat-icon>people</mat-icon> Students
+      </a>
+
+      <a mat-button class="nav-item" routerLink="/students/tickets" routerLinkActive="active">
+        <mat-icon>confirmation_number</mat-icon> Tickets
+      </a>
+
+      <!-- Ticket Solvers expandable -->
+      <div class="nav-group">
+        <button mat-button class="nav-item nav-group-header" (click)="toggleSolvers()">
+          <mat-icon>support_agent</mat-icon> Ticket Solvers
+          <mat-icon class="chevron">{{ solversOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+
+        <div class="sub-menu" *ngIf="solversOpen">
+          <a mat-button class="sub-item"
+             routerLink="/students/solvers" routerLinkActive="active">
+            <mat-icon>settings</mat-icon> Manage Solvers
+          </a>
+          <a mat-button class="sub-item"
+             *ngFor="let s of solvers"
+             [routerLink]="['/students/solvers', s.id]"
+             routerLinkActive="active">
+            <mat-icon>person</mat-icon> {{ s.name }}
+          </a>
+          <div class="no-solvers" *ngIf="solvers.length === 0">
+            No solvers yet
+          </div>
+        </div>
+      </div>
+
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      Student Management
+      <span class="spacer"></span>
+      <button mat-icon-button (click)="toggleDark()">
+        <mat-icon>dark_mode</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <div class="container">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

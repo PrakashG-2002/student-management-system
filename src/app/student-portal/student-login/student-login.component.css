@@ -1,0 +1,64 @@
+/* src/app/student-portal/student-login/student-login.component.css */
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #3f51b5 0%, #283593 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 30px;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.login-icon {
+  text-align: center;
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.title {
+  text-align: center;
+  color: #3f51b5;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #757575;
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.full-width  { width: 100%; margin-bottom: 6px; }
+.login-btn   { margin-top: 8px; height: 44px; font-size: 15px; }
+
+.error-banner {
+  background: #fce4ec;
+  border-left: 4px solid #e53935;
+  color: #b71c1c;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.admin-link {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #757575;
+}
+.admin-link a {
+  color: #3f51b5;
+  font-weight: 600;
+  text-decoration: none;
+}
+.admin-link a:hover { text-decoration: underline; }

@@ -1,0 +1,95 @@
+<!-- src/app/student-portal/student-register/student-register.component.html -->
+
+<div class="register-container">
+  <mat-card class="register-card">
+
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <h2>Student Registration</h2>
+      <p>Create your account to get started</p>
+    </div>
+
+    <div class="error-banner"   *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
+    <div class="success-banner" *ngIf="successMsg">✅ {{ successMsg }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="register()">
+
+      <!-- Row 1: Name + Email -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Full Name</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput formControlName="name" placeholder="Your full name">
+          <mat-error *ngIf="form.get('name')?.hasError('required')">Name is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Email</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput type="email" formControlName="email" placeholder="you@example.com">
+          <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required</mat-error>
+          <mat-error *ngIf="form.get('email')?.hasError('email')">Invalid email</mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Row 2: Password + Confirm -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput type="password" formControlName="password" placeholder="Min 6 characters">
+          <mat-error *ngIf="form.get('password')?.hasError('required')">Password is required</mat-error>
+          <mat-error *ngIf="form.get('password')?.hasError('minlength')">Min 6 characters</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Confirm Password</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input matInput type="password" formControlName="password_confirmation" placeholder="Repeat password">
+          <mat-error *ngIf="form.hasError('mismatch') && form.get('password_confirmation')?.touched">
+            Passwords do not match
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Row 3: Course + Phone -->
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Course</mat-label>
+          <mat-icon matPrefix>school</mat-icon>
+          <mat-select formControlName="course">
+            <mat-option *ngFor="let c of courses" [value]="c">{{ c }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.get('course')?.hasError('required')">Course is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half">
+          <mat-label>Phone Number</mat-label>
+          <mat-icon matPrefix>phone</mat-icon>
+          <input matInput formControlName="phone" placeholder="Your phone number">
+          <mat-error *ngIf="form.get('phone')?.hasError('required')">Phone is required</mat-error>
+        </mat-form-field>
+      </div>
+
+      <!-- Row 4: DOB -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Date of Birth</mat-label>
+        <mat-icon matPrefix>cake</mat-icon>
+        <input matInput type="date" formControlName="dob">
+        <mat-error *ngIf="form.get('dob')?.hasError('required')">Date of birth is required</mat-error>
+      </mat-form-field>
+
+      <!-- Submit -->
+      <button mat-raised-button class="register-btn"
+              type="submit" [disabled]="isLoading">
+        <mat-icon>how_to_reg</mat-icon>
+        {{ isLoading ? 'Registering...' : 'Register' }}
+      </button>
+
+      <p class="login-link">
+        Already have an account? <a routerLink="/login">Login here</a>
+      </p>
+
+    </form>
+  </mat-card>
+</div>

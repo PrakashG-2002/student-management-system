@@ -1,0 +1,59 @@
+<div class="modal-overlay" (click)="close()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h3>🎫 Raise Ticket</h3>
+      <button class="close-btn" (click)="close()">✕</button>
+    </div>
+
+    <p class="modal-student">Student: <strong>{{ studentName }}</strong></p>
+
+    <div class="form-group">
+      <label>Subject *</label>
+      <input
+        (input)="form.subject = $any($event.target).value"
+        [value]="form.subject"
+        placeholder="Brief subject of the issue" />
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <select
+        (change)="form.category = $any($event.target).value"
+        [value]="form.category">
+        <option value="">-- Select Category --</option>
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Priority</label>
+      <select
+        (change)="form.priority = $any($event.target).value"
+        [value]="form.priority">
+        <option value="">-- Select Priority --</option>
+        <option *ngFor="let p of priorities" [value]="p.value">{{ p.label }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Description *</label>
+      <textarea
+        (input)="form.description = $any($event.target).value"
+        [value]="form.description"
+        rows="4"
+        placeholder="Describe the issue in detail..."></textarea>
+    </div>
+
+    <p class="error"   *ngIf="error">{{ error }}</p>
+    <p class="success" *ngIf="success">✅ Ticket submitted successfully!</p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="close()">Cancel</button>
+      <button class="btn-submit" (click)="submit()" [disabled]="loading">
+        {{ loading ? 'Submitting...' : 'Submit Ticket' }}
+      </button>
+    </div>
+
+  </div>
+</div>

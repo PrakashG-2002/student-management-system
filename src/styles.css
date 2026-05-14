@@ -1,0 +1,99 @@
+/* 🌐 Global Reset */
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f4f6f9;
+}
+
+/* 📦 Layout Container */
+.container {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 10px;
+}
+
+/* 🧾 Card Styling */
+mat-card {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(247, 32, 8, 0.08) !important;
+  padding: 20px;
+}
+
+/* 🧩 Form Fields */
+.full-width {
+  width: 100%;
+  height:  80px;
+  margin-bottom: 20px;
+}
+
+/* 🔘 Buttons */
+button[mat-raised-button] {
+  border-radius: 8px;
+  padding: 8px 18px;
+}
+
+/* 📊 Table Styling */
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Table Header */
+.mat-header-cell {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Table Rows Hover */
+.mat-row:hover {
+  background-color: #f1f5ff;
+  transition: 0.2s;
+}
+
+/* ✨ Toolbar */
+mat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 5px;
+  }
+
+  mat-card {
+    padding: 15px;
+  }
+}
+
+/* 🌙 Dark Theme */
+.dark-theme {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+/* Material components */
+.dark-theme mat-toolbar {
+  background-color: #1f1f1f !important;
+  color: #fff;
+}
+
+.dark-theme mat-card {
+  background-color: #1e1e1e !important;
+  color: #fff;
+}
+
+.dark-theme .mat-table {
+  background-color: #1e1e1e;
+  color: white;
+}
+
+.dark-theme .mat-row:hover {
+  background-color: #2a2a2a;
+}

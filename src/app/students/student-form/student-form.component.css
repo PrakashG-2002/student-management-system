@@ -1,0 +1,25 @@
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.gender-group {
+  margin-bottom: 15px;
+}
+
+.gender-label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.gender-options {
+  display: flex;
+  gap: 15px;
+}
+.error {
+  color: red;
+  font-size: 12px;
+  margin-bottom: 10px;
+  display: block;
+}

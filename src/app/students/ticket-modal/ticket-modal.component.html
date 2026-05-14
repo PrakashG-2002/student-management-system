@@ -1,0 +1,32 @@
+<div class="modal-overlay" (click)="close()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h3>🎫 Raise Ticket</h3>
+      <button class="close-btn" (click)="close()">✕</button>
+    </div>
+
+    <p class="modal-student">Student: <strong>{{ studentName }}</strong></p>
+
+    <div class="form-group">
+      <label>Subject</label>
+      <input [(ngModel)]="form.subject" placeholder="Brief subject of the issue" />
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea [(ngModel)]="form.description" rows="4"
+        placeholder="Describe the issue in detail..."></textarea>
+    </div>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="close()">Cancel</button>
+      <button class="btn-submit" (click)="submit()" [disabled]="loading">
+        {{ loading ? 'Submitting...' : 'Submit Ticket' }}
+      </button>
+    </div>
+
+  </div>
+</div>

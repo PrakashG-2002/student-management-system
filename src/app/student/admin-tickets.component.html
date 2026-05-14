@@ -1,0 +1,28 @@
+<div class="admin-tickets">
+  <h2>🎫 Support Tickets</h2>
+
+  <div class="ticket-card" *ngFor="let t of tickets">
+    <div class="ticket-header">
+      <div>
+        <strong>{{ t.subject }}</strong>
+        <small> — {{ t.student?.name }} ({{ t.student?.email }})</small>
+      </div>
+      <span class="badge" [ngClass]="t.status">{{ t.status | titlecase }}</span>
+    </div>
+    <p>{{ t.description }}</p>
+
+    <!-- Update Form -->
+    <div class="update-form">
+      <select [(ngModel)]="t._status" [ngModelOptions]="{standalone:true}">
+        <option value="open">Open</option>
+        <option value="in_progress">In Progress</option>
+        <option value="resolved">Resolved</option>
+      </select>
+      <input [(ngModel)]="t._note" [ngModelOptions]="{standalone:true}" placeholder="Add a note for the student..." />
+      <button (click)="update(t)">Update</button>
+    </div>
+    <small>{{ t.created_at | date:'medium' }}</small>
+  </div>
+
+  <div *ngIf="tickets.length===0" class="empty">No tickets assigned to you.</div>
+</div>

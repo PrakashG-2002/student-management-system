@@ -1,0 +1,146 @@
+<mat-card>
+  <div class="header">
+    <h2>Students</h2>
+    <mat-form-field appearance="outline">
+      <mat-label>Search</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Search students">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+    <button mat-raised-button color="primary" routerLink="/students/add">
+      <mat-icon>person_add</mat-icon> Add Student
+    </button>
+    <mat-icon>lock</mat-icon>
+    <button mat-icon-button color="warn" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+    <!-- ❌ REMOVED the ticket button from here — element is undefined here -->
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+
+    <ng-container matColumnDef="photo">
+      <th mat-header-cell *matHeaderCellDef>Photo</th>
+      <td mat-cell *matCellDef="let s">
+        <img *ngIf="s.photo"
+          [src]="'http://127.0.0.1:8000/storage/' + s.photo"
+          class="student-img">
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let s">{{s.name}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Email</th>
+      <td mat-cell *matCellDef="let s">{{s.email}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="course">
+      <th mat-header-cell *matHeaderCellDef>Course</th>
+      <td mat-cell *matCellDef="let s">{{s.course}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let s">
+
+        <button mat-icon-button color="primary" [routerLink]="['/students/edit', s.id]">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button mat-icon-button color="warn" (click)="deleteStudent(s.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+
+        <!-- ✅ Ticket button — only this one, correct variable 's' -->
+        <!-- <button mat-icon-button
+                style="color: #7b1fa2;"
+                matTooltip="Raise a Ticket"
+                (click)="openTicket(s)">
+          <mat-icon>confirmation_number</mat-icon>
+        </button> -->
+
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <div *ngIf="isLoading" style="text-align:center; padding:20px;">
+    Loading...
+  </div>
+
+  <!-- ✅ ONLY ONE modal — inline version -->
+  <div class="modal-overlay" *ngIf="showTicketModal" (click)="closeTicket()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h3>🎫 Raise Ticket</h3>
+        <button class="close-btn" (click)="closeTicket()">✕</button>
+      </div>
+
+      <div class="student-info">
+        <mat-icon>person</mat-icon>
+        <strong>{{ selectedStudentName }}</strong>
+      </div>
+
+      <div class="form-group">
+        <label>Subject *</label>
+        <input [value]="ticketForm.subject"
+               (input)="ticketForm.subject = $any($event.target).value"
+               placeholder="Brief subject" />
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select [value]="ticketForm.category"
+                (change)="ticketForm.category = $any($event.target).value">
+          <option value="">-- Select --</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Priority</label>
+        <select [value]="ticketForm.priority"
+                (change)="ticketForm.priority = $any($event.target).value">
+          <option *ngFor="let p of priorities" [value]="p.value">{{ p.label }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Assign Solver</label>
+        <select [value]="ticketForm.solver_id"
+                (change)="ticketForm.solver_id = +$any($event.target).value || null">
+          <option [value]="null">-- Unassigned --</option>
+          <option *ngFor="let s of solvers" [value]="s.id">
+            {{ s.name }} ({{ s.email }})
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Description *</label>
+        <textarea [value]="ticketForm.description"
+                  (input)="ticketForm.description = $any($event.target).value"
+                  rows="4" placeholder="Describe the issue..."></textarea>
+      </div>
+
+      <p class="ticket-error"   *ngIf="ticketError">{{ ticketError }}</p>
+      <p class="ticket-success" *ngIf="ticketSuccess">✅ Ticket raised successfully!</p>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" (click)="closeTicket()">Cancel</button>
+        <button class="btn-submit" (click)="submitTicket()" [disabled]="ticketLoading">
+          {{ ticketLoading ? 'Submitting...' : 'Submit Ticket' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+  <!-- ❌ REMOVED <app-ticket-modal> — duplicate, not needed -->
+
+</mat-card>

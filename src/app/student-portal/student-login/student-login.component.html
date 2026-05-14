@@ -1,0 +1,44 @@
+<!-- src/app/student-portal/student-login/student-login.component.html -->
+
+<div class="login-container">
+  <mat-card class="login-card">
+
+    <div class="login-icon">🎓</div>
+    <h2 class="title">Student Portal</h2>
+    <p class="subtitle">Login to view your profile & raise tickets</p>
+
+    <div class="error-banner" *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="login()">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="Enter your email">
+        <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required</mat-error>
+        <mat-error *ngIf="form.get('email')?.hasError('email')">Invalid email</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="Enter password">
+        <mat-error *ngIf="form.get('password')?.hasError('required')">Password is required</mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="full-width login-btn"
+              type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+
+
+    </form>
+    <p class="register-link">
+  Don't have an account?
+  <a routerLink="/student/register">Register here</a>
+</p>
+
+    <p class="admin-link">
+      Are you an admin? <a routerLink="/login">Admin Login</a>
+    </p>
+
+  </mat-card>
+</div>

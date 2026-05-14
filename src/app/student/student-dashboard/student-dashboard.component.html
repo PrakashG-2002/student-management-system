@@ -1,0 +1,65 @@
+<div class="dashboard-wrapper">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">NSNOP</div>
+    <nav>
+      <a [class.active]="tab==='profile'" (click)="tab='profile'">👤 My Profile</a>
+      <a [class.active]="tab==='tickets'" (click)="tab='tickets'">🎫 My Tickets</a>
+      <a [class.active]="tab==='raise'"   (click)="tab='raise'">➕ Raise Ticket</a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">⬅ Logout</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Profile Tab -->
+    <div *ngIf="tab==='profile'" class="tab-content">
+      <h2>My Profile</h2>
+      <div class="profile-card" *ngIf="student">
+        <img [src]="student.photo || 'assets/avatar.png'" alt="Photo" class="profile-photo" />
+        <div class="profile-info">
+          <p><strong>Name:</strong> {{ student.name }}</p>
+          <p><strong>Email:</strong> {{ student.email }}</p>
+          <p><strong>Course:</strong> {{ student.course || 'N/A' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Tickets Tab -->
+    <div *ngIf="tab==='tickets'" class="tab-content">
+      <h2>My Tickets</h2>
+      <div *ngIf="tickets.length === 0" class="empty">No tickets raised yet.</div>
+      <div class="ticket-card" *ngFor="let t of tickets">
+        <div class="ticket-header">
+          <span class="subject">{{ t.subject }}</span>
+          <span class="badge" [ngClass]="t.status">{{ t.status | titlecase }}</span>
+        </div>
+        <p class="desc">{{ t.description }}</p>
+        <p class="note" *ngIf="t.admin_note"><strong>Admin Note:</strong> {{ t.admin_note }}</p>
+        <small>Raised: {{ t.created_at | date:'medium' }}</small>
+      </div>
+    </div>
+
+    <!-- Raise Ticket Tab -->
+    <div *ngIf="tab==='raise'" class="tab-content">
+      <h2>Raise a Ticket</h2>
+      <form (ngSubmit)="submitTicket()" class="ticket-form">
+        <div class="form-group">
+          <label>Subject</label>
+          <input [(ngModel)]="ticketForm.subject" name="subject" placeholder="Brief subject of the issue" required />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="ticketForm.description" name="description" rows="5"
+            placeholder="Describe your issue in detail..." required></textarea>
+        </div>
+        <p class="success" *ngIf="success">✅ Ticket raised successfully!</p>
+        <p class="error"   *ngIf="ticketError">{{ ticketError }}</p>
+        <button type="submit" class="btn-primary">Submit Ticket</button>
+      </form>
+    </div>
+
+  </main>
+</div>

@@ -1,0 +1,131 @@
+/* src/app/features/auth/login/login.component.css */
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a237e 0%, #3f51b5 50%, #7986cb 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.3) !important;
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+/* ── Brand ─────────────────────────────────────────── */
+.brand {
+  text-align: center;
+  padding: 30px 28px 20px;
+  background: linear-gradient(135deg, #1a237e, #3f51b5);
+  color: white;
+}
+.brand-icon  { font-size: 42px; margin-bottom: 8px; }
+.brand-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; }
+.brand-sub   { margin: 4px 0 0; font-size: 13px; opacity: 0.8; }
+
+/* ── Tab Switcher ──────────────────────────────────── */
+.tab-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #e8eaf6;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7986cb;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border-bottom: 3px solid transparent;
+}
+.tab-btn mat-icon { font-size: 18px; width:18px; height:18px; }
+
+.tab-btn.active {
+  background: white;
+  border-bottom: 3px solid #3f51b5;
+  color: #3f51b5;
+}
+
+/* Admin tab active = blue, Student tab active = purple */
+.tab-btn:last-child.active {
+  border-bottom-color: #7b1fa2;
+  color: #7b1fa2;
+}
+
+/* ── Form Area ─────────────────────────────────────── */
+.form-area {
+  padding: 24px 28px 28px;
+  background: white;
+  animation: fadeSlide 0.2s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.full-width { width: 100%; margin-bottom: 4px; }
+
+/* ── Error banner ──────────────────────────────────── */
+.error-banner {
+  background: #fce4ec;
+  border-left: 4px solid #e53935;
+  color: #b71c1c;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* ── Login Buttons ─────────────────────────────────── */
+.login-btn {
+  width: 100% !important;
+  height: 46px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  margin-top: 8px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.15s, opacity 0.2s !important;
+}
+.login-btn:hover:not(:disabled) { transform: translateY(-2px); opacity: 0.92; }
+.login-btn:disabled { opacity: 0.6 !important; cursor: not-allowed; }
+
+.admin-btn {
+  background: linear-gradient(135deg, #3f51b5, #283593) !important;
+  color: white !important;
+}
+
+.student-btn {
+  background: linear-gradient(135deg, #7b1fa2, #4a148c) !important;
+  color: white !important;
+}
+
+/* ── Register link ─────────────────────────────────── */
+.register-link {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #757575;
+}
+.register-link a {
+  color: #3f51b5;
+  font-weight: 600;
+  text-decoration: none;
+}
+.register-link a:hover { text-decoration: underline; }
